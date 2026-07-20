@@ -1,0 +1,23 @@
+name: Test tap
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Set up Homebrew
+        uses: Homebrew/actions/setup-homebrew@master
+      - name: brew style
+        run: brew style --cask "$GITHUB_WORKSPACE/Casks/fixxr.rb"
+      - name: brew audit
+        run: |
+          brew tap fixxr-org/tap "$GITHUB_WORKSPACE"
+          brew audit --cask --online --tap fixxr-org/tap fixxr
