@@ -1,6 +1,6 @@
 cask "fixxr" do
-  version "0.21.35,102"
-  sha256 "0a1e8c2ae05d7b32a5b576a01d413fbcaddf1184848fd92134793cb32cf94d84"
+  version "0.21.36,103"
+  sha256 "f464c90a715e4f37368a619d481568cfec8ca1caa4ebd9a7e69f3d300986384a"
 
   url "https://fixxr.org/FIXXR-#{version.csv.first}.dmg"
   name "FIXXR"
